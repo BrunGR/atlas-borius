@@ -75,6 +75,27 @@
     return { power: power == null ? '—' : String(power), pp: pp == null ? '—' : String(pp), effect: notes.join(' ') || '—' };
   }
 
+  const moveTypes = window.BORRIUS_MOVE_TYPES || {};
+  function moveItem(move) {
+    const item = create('li', '', move);
+    const type = moveTypes[battleKey(move.replace(/\s*\(tutor\)$/i, ''))];
+    if (type) {
+      item.dataset.type = type;
+      item.classList.add('move-typed');
+      item.title = dex.typeNames[type] || type;
+    }
+    return item;
+  }
+  function typeChips(types) {
+    const box = create('span', 'dex-list-types');
+    for (const type of types) {
+      const chip = create('span', 'dex-type', dex.typeNames[type] || type);
+      chip.dataset.type = type;
+      box.append(chip);
+    }
+    return box;
+  }
+
   const speciesByName = new Map();
   for (const [key, profile] of Object.entries(dex.profiles)) {
     speciesByName.set(normalize(profile.name), key);
@@ -322,6 +343,18 @@
     return wrapped;
   }
 
+  function speciesKey(species) {
+    const direct = speciesByName.get(normalize(species));
+    if (direct) return direct;
+    const forms = [[/^Mega (.+?)( [XY])?$/, (m) => `${m[1]} (Mega${m[2] || ''})`], [/^(?:Alolan|A\.) (.+)$/, (m) => `${m[1]} (Alola)`], [/^Primal (.+)$/, (m) => `${m[1]} (Primal)`], [/^(.+?) \(.*\)$/, (m) => m[1]]];
+    for (const [re, name] of forms) {
+      const m = species.match(re);
+      const key = m && speciesByName.get(normalize(name(m)));
+      if (key) return key;
+    }
+    return undefined;
+  }
+
   const profileLink = (key) => '#pokemon/' + key.toLowerCase().replaceAll('_', '-');
   function renderTeams(teams) {
     const section = create('section', 'trainer-teams');
@@ -332,12 +365,13 @@
       for (const member of team) {
         const card = create('article', 'trainer-member');
         const species = member.name.replace(/\s+\[[^\]]*\]|\s+\(respawnable\)/gi, '');
-        const key = speciesByName.get(normalize(species));
+        const key = speciesKey(species);
         const identity = create('div', 'trainer-member-name');
         const name = create(key ? 'a' : 'strong', '', member.name);
         if (key) name.href = profileLink(key);
         identity.append(thumbnail(dex.profiles[key]?.sprite || images.creatures[species]?.[0]?.url, 'dex-evo-sprite', 'ball'), name);
         card.append(identity);
+        if (dex.profiles[key]?.types) card.append(typeChips(dex.profiles[key].types));
         if (member.details.length) {
           const details = create('dl', 'trainer-fields');
           for (const [label, value] of member.details) {
@@ -349,7 +383,7 @@
         }
         if (member.moves.length) {
           const moves = create('ul', 'trainer-moves');
-          moves.append(...member.moves.map((move) => create('li', '', move)));
+          moves.append(...member.moves.map(moveItem));
           card.append(create('h5', '', 'Golpes'), moves);
         }
         if (member.evs.length) {
@@ -417,7 +451,7 @@
           card.append(create('h5', '', 'Set sugerido'), fields);
           if (pick.set.golpes?.length) {
             const moves = create('ul', 'trainer-moves');
-            moves.append(...pick.set.golpes.map((move) => create('li', '', move)));
+            moves.append(...pick.set.golpes.map(moveItem));
             card.append(moves);
           }
         }

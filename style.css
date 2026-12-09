@@ -477,3 +477,13 @@ h1 { letter-spacing: 0; font-weight: 700; font-size: clamp(2.6rem, 5vw, 4.4rem);
 .counter-pick .trainer-fields dd { margin: 0; text-align: right; }
 .record-content .counter-pick .trainer-moves { display: flex; flex-wrap: wrap; list-style: none; gap: .2rem .35rem; margin: .15rem 0 0; padding: 0; font-size: .8rem; }
 .counter-pick .trainer-moves li { padding: .05rem .3rem; border: 1px solid var(--line); background: var(--paper); }
+/* Golpes destacados com a cor do tipo */
+.trainer-moves li.move-typed { --tc: #7d7890; border-color: var(--tc) !important; border-left: 4px solid var(--tc) !important; background: color-mix(in srgb, var(--tc) 32%, transparent) !important; }
+.trainer-moves li[data-type=GRASS] { --tc: #3f9b3a; } .trainer-moves li[data-type=BUG] { --tc: #7c9a1e; }
+.trainer-moves li[data-type=POISON] { --tc: #9b42b2; } .trainer-moves li[data-type=GHOST] { --tc: #6a4bb0; } .trainer-moves li[data-type=DRAGON] { --tc: #5536c9; }
+.trainer-moves li[data-type=FIRE] { --tc: #e0582d; } .trainer-moves li[data-type=FIGHTING] { --tc: #c2412f; }
+.trainer-moves li[data-type=WATER] { --tc: #2f7ed8; } .trainer-moves li[data-type=FLYING] { --tc: #6b86d6; } .trainer-moves li[data-type=ICE] { --tc: #2ea7b8; }
+.trainer-moves li[data-type=GROUND] { --tc: #b07a2a; } .trainer-moves li[data-type=ROCK] { --tc: #8f7a3c; } .trainer-moves li[data-type=ELECTRIC] { --tc: #c99a00; }
+.trainer-moves li[data-type=FAIRY] { --tc: #d1559c; } .trainer-moves li[data-type=PSYCHIC] { --tc: #e04a7c; }
+.trainer-moves li[data-type=NORMAL] { --tc: #7d7890; } .trainer-moves li[data-type=STEEL] { --tc: #5e7a8e; } .trainer-moves li[data-type=DARK] { --tc: #4a3f45; }
+.trainer-member > .dex-list-types { display: flex; flex-wrap: wrap; gap: .25rem; margin: .1rem 0 .35rem; }
