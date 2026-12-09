@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120c22">
+  <meta name="description" content="Consulte Pokémon, treinadores, rotas, missões, TMs e raids de Pokémon Unbound nas planilhas da comunidade.">
+  <title>Atlas Borrius · Pokémon Unbound</title>
+  <link rel="icon" href="atlas.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="sources.js" defer></script>
+  <script src="images.js" defer></script>
+  <script src="pokedex-data.js" defer></script>
+  <script src="battle-data.js" defer></script>
+  <script src="trainers-data.js" defer></script>
+  <script src="counters-data.js" defer></script>
+  <script src="pokedex.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#base">Ir para a base de dados</a>
+  <header class="site-header" id="inicio">
+    <div class="header-inner wrap">
+      <a class="brand" href="#inicio">
+        <img src="atlas.svg" alt="" width="42" height="42">
+        <span>Atlas Borrius<small>Pokémon Unbound</small></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#base">Base de dados</a>
+        <a href="#treinadores">Treinadores</a>
+        <a href="#fontes">Fontes</a>
+      </nav>
+      <button type="button" class="saved-link" id="saved-link"><span data-icon="bookmark"></span><span>Progresso</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="atlas-home">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> Guia da comunidade <span class="eyebrow-divider"></span> v2.1.1.1</p>
+        <h1 id="page-title">Atlas Borrius</h1>
+        <p class="hero-description">Encontre Pokémon, missões, itens e raids de <strong>Pokémon Unbound</strong> em um só lugar.</p>
+        <form class="hero-search" id="hero-search" role="search">
+          <span data-icon="search"></span>
+          <label for="hero-query" class="sr-only">Buscar na base inteira</label>
+          <input id="hero-query" type="search" placeholder="Pokémon, treinador, local ou item…" required>
+          <button type="submit">Buscar</button>
+        </form>
+        <div class="quick-search" aria-label="Sugestões de busca">
+          <span>Experimente</span>
+          <button type="button" data-query="Riolu">Riolu</button>
+          <button type="button" data-query="Route 4">Route 4</button>
+          <button type="button" data-query="TM26">TM26</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories" aria-labelledby="category-title">
+      <h2 id="category-title">Explore por categoria</h2>
+      <div class="category-grid" id="categories"></div>
+    </section>
+
+    <section class="explorer" id="base" aria-labelledby="section-title">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="section-icon" id="section-icon" aria-hidden="true"></span>
+          <div><h2 id="section-title" tabindex="-1">Pokédex</h2><p id="section-description">Selecione um Pokémon para consultar a ficha.</p></div>
+        </div>
+        <label class="inside-search">
+          <span data-icon="search"></span><span class="sr-only">Filtrar resultados</span>
+          <input type="search" id="query" placeholder="Filtrar resultados…">
+        </label>
+      </div>
+
+      <div class="filter-bar">
+        <label>Categoria<select id="category-filter"></select></label>
+        <label id="subgroup-label">Método<select id="subgroup-filter"></select></label>
+        <label id="place-label" hidden>Covil<select id="place-filter"></select></label>
+        <label id="period-label" hidden>Horário<select id="period-filter"><option value="">Todos os horários</option><option>Dia</option><option>Noite</option></select></label>
+        <button type="button" class="reset-button" id="reset" hidden>Limpar filtros</button>
+      </div>
+
+      <div class="results">
+        <div class="results-head"><p id="result-count" role="status" aria-live="polite"></p><label id="sort-label">Ordenar <select id="sort"><option value="">Padrão</option><option value="az">Nome A–Z</option><option value="za">Nome Z–A</option><option value="total">Maior total</option></select></label></div>
+        <div id="records"></div>
+        <div class="pagination" id="pagination" aria-label="Paginação" hidden>
+          <button type="button" id="previous">Anterior</button>
+          <span id="page-number"></span>
+          <button type="button" id="next">Próxima</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources" id="fontes" aria-labelledby="source-title">
+      <h2 id="source-title">Fontes da comunidade</h2>
+      <p>Os nomes do jogo e as anotações das planilhas aparecem em inglês para facilitar a consulta durante a partida. As fontes incluem spoilers.</p>
+      <div class="source-grid" id="sources"></div>
+      <p class="source-foot">Créditos a Skeli, SevenK e aos colaboradores da comunidade. As localizações de TMs seguem o guia v2.1.1.1. As capturas vêm da Pokémon Unbound Wiki. Os sprites têm como fontes a wiki, a PokéAPI e o ItemDex.</p>
+    </section>
+    </div>
+    <section class="dex-profile" id="dex-profile" aria-label="Ficha Pokémon" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong>Atlas Borrius</strong> · Guia de fãs de Pokémon Unbound</span>
+      <a href="#inicio">Voltar ao início</a>
+    </div>
+  </footer>
+  <noscript><p class="wrap">Ative JavaScript para consultar a base de dados. <a href="https://www.reddit.com/r/PokemonUnbound/comments/m36wno/hopefully_definitive_list_of_helpful_resources/">Veja os recursos no Reddit</a>.</p></noscript>
+</body>
+</html>
