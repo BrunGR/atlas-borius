@@ -202,7 +202,18 @@ window.BORRIUS_COUNTERS = {
   },
   "5. Galavan (Electric)": {
     resumo: "Batalha dupla. Pokémon Elétricos e de Aço em campo flutuam (Magnet Rise permanente), então golpes de Terra não os acertam. No Insane também há Electric Terrain. Use Fogo, Lutador e Água.",
+    resumoComum: "Batalha dupla com Magnet Rise: Pokémon Elétricos e de Aço ficam imunes a golpes de Terra.",
     limite: "Nível máximo: 45",
+    dicasPorDificuldade: {
+      Expert: [
+        "Fake Out no Bronzong pode atrasar o Trick Room. Se ele montar a sala, seus Pokémon mais lentos agem antes.",
+        "Golpes de Fogo são 4× no Escavalier. Golpes de Planta são 2× no Lanturn, que absorve Água.",
+      ],
+      Difficult: [
+        "Fogo ou Lutador é 2× no Magneton. Wide Guard segura Discharge, que acerta vários Pokémon na dupla.",
+        "Levitate protege Eelektross de Terra. Volt Absorb protege Lanturn de Elétrico; use Planta contra ele.",
+      ],
+    },
     dicas: [
       "Quase todo o time é Elétrico ou Aço e flutua: Earthquake e companhia não servem para atacar. Pokémon de Terra ainda ajudam na defesa, porque são imunes a Elétrico.",
       "No Insane, Ampharos, Manectric e Heatran têm Hidden Power Grass, e o Raichu tem Grass Knot: Pokémon de Terra e de Água sofrem. Filter (Camerupt) ajuda.",
@@ -215,6 +226,7 @@ window.BORRIUS_COUNTERS = {
       { key: "EMBOAR", onde: "Tepig, inicial de Unova na Route 5", porque: "Fogo no Klinklang e no Metagross, Lutador no Klinklang e no Heatran. Resiste a Grass Knot e Hidden Power Grass.",
         set: { nivel: 45, natureza: "Adamant", habilidade: "Blaze", item: "Charcoal (casa da Route 5)", golpes: ["Heat Crash", "Low Sweep", "Assurance", "Flame Charge"] } },
       { key: "HARIYAMA", onde: "Makuhita na Icicle Cave; evolui no nível 24", porque: "Fake Out e Wide Guard controlam a dupla. Thick Fat corta pela metade o Fogo do Heatran e do Manectric.",
+        porqueComum: "Fake Out controla a abertura da dupla. Wide Guard protege o time de ataques em área.",
         set: { nivel: 45, natureza: "Adamant", habilidade: "Thick Fat", item: "Black Belt (Frost Mountain 1F)", golpes: ["Fake Out", "Wide Guard", "Brick Break", "Knock Off"] } },
       { key: "METAGROSS_MEGA", onde: "Só para quem escolheu Beldum: Metang evolui no nível 45; Metagrossite no depósito da Shadow Base", porque: "Resiste a Psíquico, Aço e Dragão, e também flutua por ser Aço. Hammer Arm acerta Klinklang e Heatran.",
         set: { nivel: 45, natureza: "Adamant", habilidade: "Tough Claws", item: "Metagrossite", golpes: ["Iron Head", "Hammer Arm", "Bullet Punch", "Pursuit"] } },
@@ -255,7 +267,8 @@ window.BORRIUS_COUNTERS = {
     },
     candidatos: [
       { key: "GARDEVOIR", onde: "Ralts na Route 4; evolui para Kirlia no nível 20 e Gardevoir no 30",
-        set: { nivel: 52, golpes: ["Dazzling Gleam", "Psychic"] } },
+        porqueComum: "Dazzling Gleam explora a fraqueza 4× do Pangoro. Psychic pressiona os Lutadores.",
+        set: { nivel: 52, natureza: "Modest", habilidade: "Trace", item: "Wise Glasses (Icicle Cave)", golpes: ["Dazzling Gleam", "Psychic", "Magical Leaf", "Calm Mind"] } },
     ],
     dicas: [
       "Pesos do time Insane: Celesteela 999,9 kg, Mudsdale 920 kg, Guzzlord 888 kg, Wailord 398 kg, Buzzwole 333,6 kg e Terrakion 260 kg. O Mega Metagross (942,9 kg) só perde para a Celesteela.",
@@ -295,7 +308,25 @@ window.BORRIUS_COUNTERS = {
   },
   "7. Tessy (Water)": {
     resumo: "Camomons com chuva: o tipo de cada Pokémon (os seus também) vira o tipo dos dois primeiros golpes da lista. No Insane e no Expert a chuva é Heavy Rain, que anula golpes de Fogo.",
+    resumoComum: "Camomons usa os tipos dos dois primeiros golpes de cada Pokémon. Mantenha essa ordem no set para obter a tipagem sugerida.",
     limite: "Nível máximo: 57",
+    dicasPorDificuldade: {
+      Expert: [
+        "Toxapex vira Venenoso/Sombrio e é fraco a Terra. Use Earth Power de Gastrodon para pressioná-lo mesmo com Recover.",
+        "Freeze-Dry é 4× contra Kingdra, Seismitoad e Mega Gyarados. Planta também é 4× contra Seismitoad.",
+        "A chuva forte anula golpes de Fogo e faz Thunder acertar sempre. Elétrico é 2× no Armaldo e no Seaking.",
+      ],
+      Difficult: [
+        "Toxapex vira Venenoso/Sombrio. Use Terra e tome cuidado com Toxic Spikes na entrada.",
+        "Use Freeze-Dry em Kingdra, Seismitoad e Mega Gyarados. Fada também é 2× em Kingdra e Mega Gyarados, que ficam Água/Dragão.",
+        "A chuva enfraquece golpes de Fogo, fortalece Água e faz Thunder acertar sempre.",
+      ],
+    },
+    candidatos: [
+      { key: "GASTRODON", onde: "Shellos na Route 3; evolui no nível 30",
+        porqueComum: "Earth Power e Muddy Water dão os tipos Terra/Água. Storm Drain absorve golpes de Água.",
+        set: { nivel: 57, natureza: "Modest", habilidade: "Storm Drain", item: "Sitrus Berry", golpes: ["Earth Power", "Muddy Water", "Recover", "Ancient Power"] } },
+    ],
     dicas: [
       "Ordene os dois primeiros golpes de cada Pokémon para escolher o tipo que ele terá na luta. Planta e Elétrico são os melhores tipos defensivos aqui.",
       "Tipos do time Insane na luta: Masquerain Água/Planta, Hydreigon Sombrio/Aço, Zeraora Elétrico/Voador, Tornadus Voador/Sombrio, Mega Latias Água/Elétrico e Seaking Água/Aço.",
@@ -308,8 +339,10 @@ window.BORRIUS_COUNTERS = {
       { key: "LANTURN", onde: "Chinchou na Thundercap Mt.; evolui no nível 27", porque: "Com Thunder e Surf na frente fica Elétrico/Água, e Volt Absorb anula os golpes Elétricos do Zeraora e da Latias.",
         set: { nivel: 57, natureza: "Modest", habilidade: "Volt Absorb", item: "Aguav Berry (Frozen Forest)", golpes: ["Thunder", "Surf", "Ice Beam", "Thunder Wave"] } },
       { key: "LUDICOLO", onde: "Lombre na Route 10 + Water Stone", porque: "Com Energy Ball e Giga Drain na frente vira Planta pura: resiste a Água e Elétrico. Swift Swim dobra a Velocidade na chuva.",
+        porqueComum: "Energy Ball e Giga Drain dão o tipo Planta. Swift Swim dobra a Velocidade na chuva.",
         set: { nivel: 57, natureza: "Modest", habilidade: "Swift Swim", item: "Rose Incense (Route 2)", golpes: ["Energy Ball", "Giga Drain", "Ice Beam", "Rain Dance"] } },
       { key: "GLALIE_MEGA", onde: "Snorunt (Route 1 ou 8) + Glalitite (Mega Trainer da Icicle Cave, com Rock Climb)", porque: "Freeze-Dry é 4× no Masquerain e 2× na Latias. Gelo também acerta Zeraora e Tornadus.",
+        porqueComum: "Freeze-Dry e Icicle Crash dão o tipo Gelo. Freeze-Dry explora a fraqueza dos tipos Água.",
         set: { nivel: 57, natureza: "Naive", habilidade: "Refrigerate", item: "Glalitite", golpes: ["Freeze-Dry", "Icicle Crash", "Return", "Ice Shard"] } },
       { key: "HARIYAMA", onde: "Makuhita na Icicle Cave", porque: "Com dois golpes de Lutador na frente fica Lutador puro. Close Combat é 4× no Hydreigon e 2× no Seaking.",
         set: { nivel: 57, natureza: "Adamant", habilidade: "Thick Fat", item: "Black Belt (Frost Mountain 1F)", golpes: ["Close Combat", "Revenge", "Knock Off", "Fake Out"] } },

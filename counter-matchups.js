@@ -63,37 +63,73 @@
       }, 1);
     }
 
+    const allowed = (name) => {
+      const type = moveTypes[moveKey(name)];
+      return !(heavyRain && type === 'FIRE') && !(fairyBan && type === 'FAIRY');
+    };
+
     return candidates.filter(({ key }) => !starter || key === starter).flatMap((pick) => {
       const profile = dex.profiles[pick.key];
       if (!profile || !pick.set?.nivel) return [];
-      const byLevel = profile.moves.level.filter(([level]) => level > 1 && level <= pick.set.nivel).map(([, name]) => name);
-      const available = [...new Map([...(pick.set.golpes || []), ...byLevel].map((name) => [moveKey(name), name]))];
-      const bestPerTarget = targets.map(() => 0);
-      const bestMoves = new Map();
+      const original = pick.set.golpes.filter(allowed);
+      const byLevel = starter ? [] : profile.moves.level
+        .filter(([level, name]) => level > 1 && level <= pick.set.nivel && allowed(name))
+        .map(([, name]) => name);
+      const available = new Map([...byLevel, ...original].map((name) => [moveKey(name), name]));
+      const coverage = new Map();
       for (const [key, name] of available) {
         const type = moveTypes[key];
         const power = moves[key]?.[0];
-        if (!(power > 1) || !typeChart[type] || (heavyRain && type === 'FIRE') || (fairyBan && type === 'FAIRY')) continue;
-        // Freeze-Dry tem uma interação própria com Água na tabela normal.
+        if (!(power > 1 || power === 'Variável') || !typeChart[type]) continue;
         const hits = targets.flatMap((target, index) => {
           const multiplier = effectiveness(type, target, key);
-          if (multiplier <= 1) return [];
-          bestPerTarget[index] = Math.max(bestPerTarget[index], multiplier);
-          return [{ name: target.name, multiplier }];
+          return multiplier > 1 ? [{ name: target.name, multiplier, index }] : [];
         });
-        if (!hits.length) continue;
-        const bucket = key === 'freezedry' ? key : type;
-        const score = hits.reduce((sum, hit) => sum + hit.multiplier, 0) * power;
-        if (score > (bestMoves.get(bucket)?.score || 0)) bestMoves.set(bucket, { name, targets: hits, score });
+        if (hits.length) coverage.set(key, { name, targets: hits, power: power === 'Variável' ? 60 : power });
       }
+
+      // Camomons usa os dois primeiros golpes para definir os tipos do Pokémon.
+      const fixed = camomons ? original.slice(0, 2) : [];
+      const support = original.filter((name) => {
+        const [power, , , , priority] = moves[moveKey(name)] || [];
+        return !power || priority > 0;
+      }).slice(0, camomons ? 1 : 2);
+      const selected = starter ? [...original] : [...new Set([...fixed, ...support])];
+      const bestPerTarget = targets.map(() => 0);
+      function addCoverage(name) {
+        for (const { index, multiplier } of coverage.get(moveKey(name))?.targets || []) {
+          bestPerTarget[index] = Math.max(bestPerTarget[index], multiplier);
+        }
+      }
+      selected.forEach(addCoverage);
+      while (!starter && selected.length < 4) {
+        let best;
+        let bestScore = 0;
+        for (const move of coverage.values()) {
+          if (selected.includes(move.name)) continue;
+          const gain = move.targets.reduce((sum, { index, multiplier }) =>
+            sum + Math.max(0, multiplier - bestPerTarget[index]), 0);
+          const score = gain * (1 + Math.min(move.power, 120) / 240);
+          if (score > bestScore) {
+            best = move.name;
+            bestScore = score;
+          }
+        }
+        if (!best) break;
+        selected.push(best);
+        addCoverage(best);
+      }
+      const attacks = selected.filter((name) => !support.includes(name));
+      const golpes = [...new Set([...fixed, ...attacks, ...selected, ...original, ...byLevel])].slice(0, 4);
+      const recommended = golpes.flatMap((name) => coverage.get(moveKey(name)) || []);
+      golpes.forEach(addCoverage);
       const score = bestPerTarget.reduce((sum, multiplier) => sum + multiplier, 0);
       if (!score && !starter) return [];
-      const recommended = [...bestMoves.values()].sort((a, b) => b.score - a.score).slice(0, 4);
       return [{
-        key: pick.key, onde: pick.onde, coverage: recommended, score,
-        porque: !score ? 'Use o seu inicial nesta variante da luta.' : undefined,
+        key: pick.key, onde: pick.onde, coverage: recommended, score, set: { ...pick.set, golpes },
+        porque: pick.porqueComum || (!score ? 'Use o seu inicial nesta variante da luta.' : undefined),
       }];
-    }).sort((a, b) => b.score - a.score).slice(0, 4);
+    }).sort((a, b) => b.score - a.score).slice(0, 6);
   }
 
   window.BORRIUS_MATCHUPS = { recommend };

@@ -76,8 +76,8 @@
   }
 
   const moveTypes = window.BORRIUS_MOVE_TYPES || {};
-  function moveItem(move, label = move) {
-    const item = create('li', '', label);
+  function moveItem(move) {
+    const item = create('li', '', move);
     const type = moveTypes[battleKey(move.replace(/\s*\(tutor\)$/i, ''))];
     if (type) {
       item.dataset.type = type;
@@ -484,12 +484,12 @@
         if (pick.coverage?.length) {
           const moves = create('ul', 'counter-moves counter-coverage');
           for (const { name, targets } of pick.coverage) {
-            const move = moveItem(name, '');
+            const move = moveItem(name);
             const detail = targets.map(({ name, multiplier }) => `${name} (${multiplier}×)`).join(', ');
-            move.append(create('strong', '', name), create('span', '', detail));
+            move.replaceChildren(create('strong', '', name), create('span', '', detail));
             moves.append(move);
           }
-          card.append(moves);
+          card.append(create('h5', '', 'Golpes counter no set'), moves);
         }
         grid.append(card);
       }
