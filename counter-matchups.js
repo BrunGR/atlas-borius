@@ -35,7 +35,7 @@
     GRASS: /\bSap Sipper\b/i,
   };
 
-  function recommend({ candidates, opponents, starter, conditions }) {
+  function recommend({ candidates, opponents, starter, conditions, includeUtility = false }) {
     const inverse = /Inverse Battle/i.test(conditions);
     const camomons = /Camomons Battle/i.test(conditions);
     const magnetRise = /Magnet Rise/i.test(conditions);
@@ -124,10 +124,10 @@
       const recommended = golpes.flatMap((name) => coverage.get(moveKey(name)) || []);
       golpes.forEach(addCoverage);
       const score = bestPerTarget.reduce((sum, multiplier) => sum + multiplier, 0);
-      if (!score && !starter) return [];
+      if (!score && !starter && !includeUtility) return [];
       return [{
-        key: pick.key, onde: pick.onde, coverage: recommended, score, set: { ...pick.set, golpes },
-        porque: pick.porqueComum || (!score ? 'Use o seu inicial nesta variante da luta.' : undefined),
+        ...pick, coverage: recommended, score, set: { ...pick.set, golpes },
+        porque: pick.porqueComum || (!score && starter ? 'Use o seu inicial nesta variante da luta.' : undefined),
       }];
     }).sort((a, b) => b.score - a.score).slice(0, 6);
   }

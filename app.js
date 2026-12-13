@@ -412,6 +412,46 @@
   }
 
   const counters = window.BORRIUS_COUNTERS || {};
+  function renderCounterPick(pick) {
+    const profile = dex.profiles[pick.key];
+    const card = create('article', 'counter-pick');
+    const identity = create('div', 'trainer-member-name');
+    const name = create(profile ? 'a' : 'strong', '', profile?.name || pick.key);
+    if (profile) name.href = profileLink(pick.key);
+    identity.append(thumbnail(profile?.sprite, 'dex-evo-sprite', 'ball'), name);
+    card.append(identity);
+    if (profile) card.append(typeChips(profile.types));
+    if (pick.inicial) card.append(create('p', 'counter-starter', `Se você escolheu ${pick.inicial}`));
+    card.append(create('p', 'counter-where', pick.onde));
+    if (pick.porque) card.append(create('p', '', pick.porque));
+    if (pick.set) {
+      const fields = create('dl', 'trainer-fields');
+      for (const [label, value] of [['Nível', pick.set.nivel], ['Natureza', pick.set.natureza], ['Habilidade', pick.set.habilidade], ['Item', pick.set.item]]) {
+        if (!value) continue;
+        const field = create('div');
+        field.append(create('dt', '', label), create('dd', '', String(value)));
+        fields.append(field);
+      }
+      card.append(create('h5', '', 'Set sugerido'), fields);
+      if (pick.set.golpes?.length) {
+        const moves = create('ul', 'trainer-moves');
+        moves.append(...pick.set.golpes.map(moveItem));
+        card.append(moves);
+      }
+    }
+    if (pick.coverage?.length) {
+      const moves = create('ul', 'counter-moves counter-coverage');
+      for (const { name, targets } of pick.coverage) {
+        const move = moveItem(name);
+        const detail = targets.map(({ name, multiplier }) => `${name} (${multiplier}×)`).join(', ');
+        move.replaceChildren(create('strong', '', name), create('span', '', detail));
+        moves.append(move);
+      }
+      card.append(create('h5', '', 'Golpes counter no set'), moves);
+    }
+    return card;
+  }
+
   function renderCounters(guide, record) {
     const section = create('section', 'trainer-counters');
     const difficulty = record.g;
@@ -435,61 +475,41 @@
       tips.append(...tipsForDifficulty.map((tip) => create('li', '', tip)));
       section.append(create('h4', '', 'Dicas'), tips);
     }
-    const groups = manual ? [{ picks: guide.pokemon }] : record.teams.map(({ label, team }) => ({
-      label,
-      picks: window.BORRIUS_MATCHUPS.recommend({
-        candidates: [...(guide.pokemon || []), ...(guide.candidatos || [])],
+    const candidates = [...(guide.pokemon || []), ...(guide.candidatos || [])];
+    const alternatives = new Map([...candidates, ...(guide.alternativas || [])].map((candidate) => [candidate.key, candidate]));
+    const groups = manual ? [{ picks: guide.pokemon }] : record.teams.map(({ label, team }) => {
+      const matchups = {
         opponents: team.map((member) => {
           const name = memberSpecies(member);
           return { ...member, name, key: speciesKey(name) };
         }),
         starter: guide.apenasInicial ? speciesKey(label?.split(' · ').at(-1) || '') : undefined,
         conditions: record.d.find(([key]) => key === 'Condições da batalha')?.[1] || '',
-      }),
-    }));
+      };
+      return { label, matchups, picks: window.BORRIUS_MATCHUPS.recommend({ ...matchups, candidates }) };
+    });
     if (groups.some(({ picks }) => picks?.length)) {
       section.append(create('h4', '', 'Pokémon que você já pode ter'));
       if (!manual) section.append(create('p', 'counter-summary', 'Cobertura de tipos contra a equipe desta dificuldade.'));
     }
-    for (const { label, picks } of groups) {
+    for (const { label, matchups, picks } of groups) {
       if (!picks?.length) continue;
       if (label) section.append(create('h5', 'trainer-variant', label));
       const grid = create('div', 'counter-picks');
       for (const pick of picks) {
-        const profile = dex.profiles[pick.key];
-        const card = create('article', 'counter-pick');
-        const identity = create('div', 'trainer-member-name');
-        const name = create(profile ? 'a' : 'strong', '', profile?.name || pick.key);
-        if (profile) name.href = profileLink(pick.key);
-        identity.append(thumbnail(profile?.sprite, 'dex-evo-sprite', 'ball'), name);
-        card.append(identity);
-        if (profile) card.append(typeChips(profile.types));
-        card.append(create('p', 'counter-where', pick.onde));
-        if (pick.porque) card.append(create('p', '', pick.porque));
-        if (pick.set) {
-          const fields = create('dl', 'trainer-fields');
-          for (const [label, value] of [['Nível', pick.set.nivel], ['Natureza', pick.set.natureza], ['Habilidade', pick.set.habilidade], ['Item', pick.set.item]]) {
-            if (!value) continue;
-            const field = create('div');
-            field.append(create('dt', '', label), create('dd', '', String(value)));
-            fields.append(field);
+        const card = renderCounterPick(pick);
+        const key = typeof pick.alternativa === 'string' ? pick.alternativa
+          : pick.alternativa?.[difficulty] || pick.alternativa?.padrao;
+        const candidate = alternatives.get(key);
+        if (candidate) {
+          const alternative = picks.find((entry) => entry.key === key) || (manual ? candidate
+            : window.BORRIUS_MATCHUPS.recommend({ ...matchups, candidates: [candidate], includeUtility: true })[0]);
+          if (alternative) {
+            const details = create('details', 'counter-alternative');
+            const name = dex.profiles[key]?.name || key;
+            details.append(create('summary', '', `Escolheu outro inicial? Use ${name}`), renderCounterPick(alternative));
+            card.append(details);
           }
-          card.append(create('h5', '', 'Set sugerido'), fields);
-          if (pick.set.golpes?.length) {
-            const moves = create('ul', 'trainer-moves');
-            moves.append(...pick.set.golpes.map(moveItem));
-            card.append(moves);
-          }
-        }
-        if (pick.coverage?.length) {
-          const moves = create('ul', 'counter-moves counter-coverage');
-          for (const { name, targets } of pick.coverage) {
-            const move = moveItem(name);
-            const detail = targets.map(({ name, multiplier }) => `${name} (${multiplier}×)`).join(', ');
-            move.replaceChildren(create('strong', '', name), create('span', '', detail));
-            moves.append(move);
-          }
-          card.append(create('h5', '', 'Golpes counter no set'), moves);
         }
         grid.append(card);
       }
