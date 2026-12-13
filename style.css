@@ -469,6 +469,8 @@ h1 { letter-spacing: 0; font-weight: 700; font-size: clamp(2.6rem, 5vw, 4.4rem);
 .counter-where { color: var(--sun); font-size: .8rem; font-weight: 600; }
 .record-content .counter-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: .45rem; font-size: .88rem; }
 .counter-moves li { display: grid; gap: .15rem; padding: .5rem .6rem; background: var(--well); border: 2px solid var(--line); }
+.record-content .counter-coverage { grid-template-columns: 1fr; }
+.counter-coverage li { padding: .3rem .4rem; }
 .counter-move-head { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
 .counter-pick h5 { margin: .35rem 0 0; color: var(--muted); font-family: var(--pixel); font-size: .8rem; font-weight: 500; }
 .record-content .counter-pick .trainer-fields { display: grid; grid-template-columns: 1fr; gap: .1rem; margin: 0; font-size: .82rem; }

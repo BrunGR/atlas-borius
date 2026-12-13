@@ -76,8 +76,8 @@
   }
 
   const moveTypes = window.BORRIUS_MOVE_TYPES || {};
-  function moveItem(move) {
-    const item = create('li', '', move);
+  function moveItem(move, label = move) {
+    const item = create('li', '', label);
     const type = moveTypes[battleKey(move.replace(/\s*\(tutor\)$/i, ''))];
     if (type) {
       item.dataset.type = type;
@@ -346,7 +346,15 @@
   function speciesKey(species) {
     const direct = speciesByName.get(normalize(species));
     if (direct) return direct;
-    const forms = [[/^Mega (.+?)( [XY])?$/, (m) => `${m[1]} (Mega${m[2] || ''})`], [/^(?:Alolan|A\.) (.+)$/, (m) => `${m[1]} (Alola)`], [/^Primal (.+)$/, (m) => `${m[1]} (Primal)`], [/^(.+?) \(.*\)$/, (m) => m[1]]];
+    const forms = [
+      [/^Mega (.+?)( [XY])?$/, (m) => `${m[1]} (Mega${m[2] || ''})`],
+      [/^(?:Alolan|A\.) (.+)$/, (m) => `${m[1]} (Alola)`],
+      [/^Primal (.+)$/, (m) => `${m[1]} (Primal)`],
+      [/^(.+?) (Heat|Wash|Frost|Fan|Mow|Therian)$/, (m) => `${m[1]} (${m[2]})`],
+      [/^Meowstic ([FM])$/, (m) => m[1] === 'F' ? 'Meowstic (Female)' : 'Meowstic'],
+      [/^Minior$/, () => 'Minior (Shield)'],
+      [/^(.+?) \(.*\)$/, (m) => m[1]],
+    ];
     for (const [re, name] of forms) {
       const m = species.match(re);
       const key = m && speciesByName.get(normalize(name(m)));
@@ -355,6 +363,7 @@
     return undefined;
   }
 
+  const memberSpecies = ({ name }) => name.replace(/\s+\[[^\]]*\]|\s+\((?:respawnable|pre-burned|0 speed IVs)\)/gi, '');
   const profileLink = (key) => '#pokemon/' + key.toLowerCase().replaceAll('_', '-');
   function renderTeams(teams) {
     const section = create('section', 'trainer-teams');
@@ -364,7 +373,7 @@
       const members = create('div', 'trainer-members');
       for (const member of team) {
         const card = create('article', 'trainer-member');
-        const species = member.name.replace(/\s+\[[^\]]*\]|\s+\(respawnable\)/gi, '');
+        const species = memberSpecies(member);
         const key = speciesKey(species);
         const identity = create('div', 'trainer-member-name');
         const name = create(key ? 'a' : 'strong', '', member.name);
@@ -403,26 +412,50 @@
   }
 
   const counters = window.BORRIUS_COUNTERS || {};
-  function renderCounters(guide, difficulty) {
+  function renderCounters(guide, record) {
     const section = create('section', 'trainer-counters');
-    section.append(create('h3', '', 'Como vencer'));
-    const intro = create('p', 'counter-summary', guide.resumo);
-    if (guide.limite) intro.prepend(create('span', 'counter-cap', guide.limite));
-    section.append(intro);
+    const difficulty = record.g;
+    section.append(create('h3', '', `Como vencer · ${difficulty}`));
+    const manual = difficulty === 'Insane';
+    const summary = manual ? guide.resumo : guide.resumoComum;
+    if (summary || guide.limite) {
+      const intro = create('p', 'counter-summary', summary);
+      if (guide.limite) intro.prepend(create('span', 'counter-cap', guide.limite));
+      section.append(intro);
+    }
     const note = guide.dificuldades?.[difficulty];
     if (note) {
       const box = create('p', 'counter-difficulty');
       box.append(create('strong', '', `No ${difficulty}: `), document.createTextNode(note));
       section.append(box);
     }
-    if (guide.dicas?.length) {
+    const tipsForDifficulty = manual ? guide.dicas : guide.dicasPorDificuldade?.[difficulty];
+    if (tipsForDifficulty?.length) {
       const tips = create('ul', 'counter-tips');
-      tips.append(...guide.dicas.map((tip) => create('li', '', tip)));
+      tips.append(...tipsForDifficulty.map((tip) => create('li', '', tip)));
       section.append(create('h4', '', 'Dicas'), tips);
     }
-    if (guide.pokemon?.length) {
+    const groups = manual ? [{ picks: guide.pokemon }] : record.teams.map(({ label, team }) => ({
+      label,
+      picks: window.BORRIUS_MATCHUPS.recommend({
+        candidates: [...(guide.pokemon || []), ...(guide.candidatos || [])],
+        opponents: team.map((member) => {
+          const name = memberSpecies(member);
+          return { ...member, name, key: speciesKey(name) };
+        }),
+        starter: guide.apenasInicial ? speciesKey(label?.split(' · ').at(-1) || '') : undefined,
+        conditions: record.d.find(([key]) => key === 'Condições da batalha')?.[1] || '',
+      }),
+    }));
+    if (groups.some(({ picks }) => picks?.length)) {
+      section.append(create('h4', '', 'Pokémon que você já pode ter'));
+      if (!manual) section.append(create('p', 'counter-summary', 'Cobertura de tipos contra a equipe desta dificuldade.'));
+    }
+    for (const { label, picks } of groups) {
+      if (!picks?.length) continue;
+      if (label) section.append(create('h5', 'trainer-variant', label));
       const grid = create('div', 'counter-picks');
-      for (const pick of guide.pokemon) {
+      for (const pick of picks) {
         const profile = dex.profiles[pick.key];
         const card = create('article', 'counter-pick');
         const identity = create('div', 'trainer-member-name');
@@ -430,16 +463,9 @@
         if (profile) name.href = profileLink(pick.key);
         identity.append(thumbnail(profile?.sprite, 'dex-evo-sprite', 'ball'), name);
         card.append(identity);
-        if (profile) {
-          const types = create('span', 'dex-list-types');
-          for (const type of profile.types) {
-            const chip = create('span', 'dex-type', dex.typeNames[type] || type);
-            chip.dataset.type = type;
-            types.append(chip);
-          }
-          card.append(types);
-        }
-        card.append(create('p', 'counter-where', pick.onde), create('p', '', pick.porque));
+        if (profile) card.append(typeChips(profile.types));
+        card.append(create('p', 'counter-where', pick.onde));
+        if (pick.porque) card.append(create('p', '', pick.porque));
         if (pick.set) {
           const fields = create('dl', 'trainer-fields');
           for (const [label, value] of [['Nível', pick.set.nivel], ['Natureza', pick.set.natureza], ['Habilidade', pick.set.habilidade], ['Item', pick.set.item]]) {
@@ -455,11 +481,21 @@
             card.append(moves);
           }
         }
+        if (pick.coverage?.length) {
+          const moves = create('ul', 'counter-moves counter-coverage');
+          for (const { name, targets } of pick.coverage) {
+            const move = moveItem(name, '');
+            const detail = targets.map(({ name, multiplier }) => `${name} (${multiplier}×)`).join(', ');
+            move.append(create('strong', '', name), create('span', '', detail));
+            moves.append(move);
+          }
+          card.append(moves);
+        }
         grid.append(card);
       }
-      section.append(create('h4', '', 'Pokémon que você já pode ter'), grid);
+      section.append(grid);
     }
-    if (guide.golpes?.length) {
+    if (manual && guide.golpes?.length) {
       const list = create('ul', 'counter-moves');
       for (const move of guide.golpes) {
         const item = create('li');
@@ -580,7 +616,7 @@
     }
     if (teams) content.append(renderTeams(teams));
     const guide = category === 'treinadores' && (counters[`${n} @ ${l}`] || counters[`${n} @ ${battleType}`] || counters[n]);
-    if (guide) content.append(renderCounters(guide, g));
+    if (guide && teams?.length) content.append(renderCounters(guide, record));
     const actions = create('div', 'record-actions');
     if (record.mark) actions.append(markButton(record));
     if (s) {

@@ -3,7 +3,9 @@
 // "pokemon": 6 espécies que dá para ter ANTES da luta. "key" = chave da Pokédex (sprite e link).
 // "set": sugestão com golpes aprendidos por nível até o limite ou por TMs já disponíveis.
 // "tipo" dos golpes usa os códigos de tipo da Pokédex (FIRE, STEEL...).
-// "dificuldades": observações que só valem para o time daquela dificuldade.
+// Resumo, dicas, sets e golpes deste guia editorial descrevem Insane.
+// Nas demais dificuldades, "dificuldades" dá o contexto e os counters usam a equipe da ficha.
+// Os sets servem também como fonte de golpes e candidatos disponíveis antes da luta.
 window.BORRIUS_COUNTERS = {
   '1. Mirskle (Grass)': {
     resumo: 'Batalha dupla com névoa (−40% de precisão para todos) e Grassy Terrain. O time é de Planta, Fada e Inseto/Venenoso: Fogo, Voador, Aço e Venenoso resolvem quase tudo.',
@@ -239,7 +241,22 @@ window.BORRIUS_COUNTERS = {
   },
   "6. Big Mo (Fighting)": {
     resumo: "Ordem por peso: o Pokémon mais pesado age primeiro, não o mais rápido. O time do Big Mo é enorme (Celesteela, Mudsdale, Guzzlord, Wailord), então quase sempre ele ataca antes. No Insane, golpes de Fada são proibidos.",
+    resumoComum: "A ordem de ação depende do peso: entre golpes de mesma prioridade, o Pokémon mais pesado age primeiro.",
     limite: "Nível máximo: 52",
+    dicasPorDificuldade: {
+      Expert: [
+        "Use Água ou Planta especial no Mudsdale para contornar a Defesa física que Stamina aumenta.",
+        "Use Lutador no Snorlax e Fada no Pangoro. Acerte o Wailord cedo: Water Spout fica mais fraco à medida que ele perde HP.",
+      ],
+      Difficult: [
+        "Use Fada no Pangoro e Voador ou Psíquico em Conkeldurr, Mienshao e Hariyama.",
+        "Psíquico causa dano neutro no Mega Lucario. Use Fogo ou Terra e tome cuidado com o Blaze Kick dele.",
+      ],
+    },
+    candidatos: [
+      { key: "GARDEVOIR", onde: "Ralts na Route 4; evolui para Kirlia no nível 20 e Gardevoir no 30",
+        set: { nivel: 52, golpes: ["Dazzling Gleam", "Psychic"] } },
+    ],
     dicas: [
       "Pesos do time Insane: Celesteela 999,9 kg, Mudsdale 920 kg, Guzzlord 888 kg, Wailord 398 kg, Buzzwole 333,6 kg e Terrakion 260 kg. O Mega Metagross (942,9 kg) só perde para a Celesteela.",
       "Como você vai apanhar primeiro, Revenge (Hariyama) e Avalanche dobram de força. Trick Room inverte a ordem, se você tiver quem use.",
@@ -356,6 +373,8 @@ window.BORRIUS_COUNTERS = {
   },
   "Rival @ Frozen Heights": {
     resumo: "Primeira luta contra o Rival, logo depois de escolher o inicial. Só existe o seu inicial nesse momento, então a luta é decidida pela escolha: o Rival sempre pega o inicial que tem vantagem contra o seu.",
+    resumoComum: "Na primeira luta em Frozen Heights, você só tem o inicial que escolheu.",
+    apenasInicial: true,
     limite: "Só o inicial (nv. 10)",
     dicas: [
       "Você não tem como capturar nada antes desta luta: o time é só o inicial.",
