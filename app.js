@@ -476,7 +476,7 @@
       section.append(create('h4', '', 'Dicas'), tips);
     }
     const candidates = [...(guide.pokemon || []), ...(guide.candidatos || [])];
-    const alternatives = new Map([...candidates, ...(guide.alternativas || [])].map((candidate) => [candidate.key, candidate]));
+    const alternatives = new Map((guide.alternativas || []).map((candidate) => [candidate.key, candidate]));
     const groups = manual ? [{ picks: guide.pokemon }] : record.teams.map(({ label, team }) => {
       const matchups = {
         opponents: team.map((member) => {
@@ -496,19 +496,23 @@
       if (!picks?.length) continue;
       if (label) section.append(create('h5', 'trainer-variant', label));
       const grid = create('div', 'counter-picks');
+      const species = (key) => dex.profiles[key]?.base || key;
+      const usedSpecies = new Set(picks.map((pick) => species(pick.key)));
       for (const pick of picks) {
         const card = renderCounterPick(pick);
         const key = typeof pick.alternativa === 'string' ? pick.alternativa
           : pick.alternativa?.[difficulty] || pick.alternativa?.padrao;
         const candidate = alternatives.get(key);
-        if (candidate) {
-          const alternative = picks.find((entry) => entry.key === key) || (manual ? candidate
-            : window.BORRIUS_MATCHUPS.recommend({ ...matchups, candidates: [candidate], includeUtility: true })[0]);
+        if (candidate && !usedSpecies.has(species(key))) {
+          const alternative = manual ? candidate
+            : window.BORRIUS_MATCHUPS.recommend({ ...matchups, candidates: [candidate], includeUtility: true })[0];
           if (alternative) {
             const details = create('details', 'counter-alternative');
             const name = dex.profiles[key]?.name || key;
-            details.append(create('summary', '', `Escolheu outro inicial? Use ${name}`), renderCounterPick(alternative));
+            details.append(create('summary', '', `Escolheu outro inicial? Use ${name}`),
+              renderCounterPick({ ...alternative, porque: alternative.porque || candidate.porque }));
             card.append(details);
+            usedSpecies.add(species(key));
           }
         }
         grid.append(card);
