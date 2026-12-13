@@ -3,11 +3,29 @@
 // "pokemon": 6 espécies que dá para ter ANTES da luta. "key" = chave da Pokédex (sprite e link).
 // "set": sugestão com golpes aprendidos por nível até o limite ou por TMs já disponíveis.
 // "tipo" dos golpes usa os códigos de tipo da Pokédex (FIRE, STEEL...).
-// "dificuldades": observações que só valem para o time daquela dificuldade.
+// Resumo, dicas, sets e golpes deste guia editorial descrevem Insane.
+// Nas demais dificuldades, "dificuldades" dá o contexto e os counters usam a equipe da ficha.
+// Os sets servem também como fonte de golpes e candidatos disponíveis antes da luta.
+// "inicial" identifica uma escolha do jogador. "alternativa" referencia um Pokémon fora da equipe sugerida.
+function cameruptAlternative(nivel, porque) {
+  return {
+    key: "CAMERUPT", onde: "Numel na Route 4 ou Cinder Volcano; evolui no nível 33",
+    porque, porqueComum: porque,
+    set: { nivel, natureza: "Modest", habilidade: "Filter", item: "Focus Band (Valley Cave)",
+      golpes: ["Lava Plume", "Earth Power", "Rock Slide", "Amnesia"] },
+  };
+}
+
 window.BORRIUS_COUNTERS = {
   '1. Mirskle (Grass)': {
     resumo: 'Batalha dupla com névoa (−40% de precisão para todos) e Grassy Terrain. O time é de Planta, Fada e Inseto/Venenoso: Fogo, Voador, Aço e Venenoso resolvem quase tudo.',
     limite: 'Nível máximo: 20',
+    alternativas: [
+      { key: 'LUCARIO', onde: 'Riolu na Route 2; evolui com amizade alta de dia',
+        porque: 'O tipo Aço dá imunidade a Venenoso, e Metal Claw é superefetivo nas fadas.',
+        set: { nivel: 20, natureza: 'Adamant', habilidade: 'Inner Focus', item: 'Oran Berry',
+          golpes: ['Metal Claw', 'Low Sweep', 'Quick Attack', 'Work Up'] } },
+    ],
     dicas: [
       'Tire a névoa trocando o clima: Sandstorm (Gible no nível 13, Larvitar no nível 6) ou Hail (Vanillite no nível 20). Golpes que nunca erram, como Swift e Aerial Ace, também ignoram a névoa.',
       'Derrube o Gloom primeiro: ele cura com Ingrain e põe seu time para dormir com Sleep Powder. Depois vá no Floette.',
@@ -16,7 +34,8 @@ window.BORRIUS_COUNTERS = {
       'Cuidado ao usar Voador/Água (como o Ducklett): o Electroweb do Weedle é 4× efetivo e ainda reduz a Velocidade dos dois.',
     ],
     pokemon: [
-      { key: 'METANG', onde: 'Inicial (Beldum evolui no nível 20)', porque: 'Aço/Psíquico: imune a Venenoso e resiste a Planta, Fada e Inseto.',
+      { key: 'METANG', inicial: 'Beldum', alternativa: 'LUCARIO',
+        onde: 'Beldum evolui no nível 20', porque: 'Aço/Psíquico: imune a Venenoso e resiste a Planta, Fada e Inseto.',
         set: { nivel: 20, natureza: 'Adamant', habilidade: 'Clear Body', item: 'Safety Goggles', golpes: ['Metal Claw', 'Steelyhit', 'Confusion', 'Hone Claws'] } },
       { key: 'SANDSHREW_A', onde: 'Icicle Cave 4F (área externa)', porque: 'Gelo/Aço: resiste a Planta, Fada e Inseto e é imune a Venenoso. Pegue dois: um vai na troca pelo Ducklett.',
         set: { nivel: 20, natureza: 'Adamant', habilidade: 'Snow Cloak', item: 'Oran Berry', golpes: ['Metal Claw', 'Ice Ball', 'Defense Curl', 'Rapid Spin'] } },
@@ -84,6 +103,13 @@ window.BORRIUS_COUNTERS = {
   "3. Alice (Flying)": {
     resumo: "Time todo Voador com Tailwind permanente: Pokémon Voadores em campo (inclusive os seus) têm a Velocidade dobrada. No Insane ainda há Strong Winds, que anulam as fraquezas do tipo Voador.",
     limite: "Nível máximo: 32",
+    alternativas: [
+      { key: "LITLEO", onde: "Prêmio por vencer os treinadores do Challenge Road, Route 2",
+        porque: "Fire Fang e Incinerate dão cobertura de Fogo contra Pinsir.",
+        porqueComum: "Fire Fang e Incinerate dão cobertura de Fogo contra Pinsir.",
+        set: { nivel: 32, natureza: "Modest", habilidade: "Unnerve", item: "Wise Glasses (Icicle Cave)",
+          golpes: ["Incinerate", "Fire Fang", "Crunch", "Work Up"] } },
+    ],
     dicas: [
       "Strong Winds (Insane): Elétrico, Gelo e Pedra deixam de ser super efetivos contra a parte Voadora. Gelo ainda é 2× no Gliscor (parte Terra), Fogo continua 2× no Skarmory e no Mega Pinsir, e Psíquico continua 2× no Crobat.",
       "Para lidar com o Tailwind: use golpes de prioridade (Ice Shard), reduza a Velocidade deles (Thunder Wave, Cotton Spore, Icy Wind) ou leve seus próprios Voadores, que também ganham o bônus.",
@@ -103,7 +129,8 @@ window.BORRIUS_COUNTERS = {
         set: { nivel: 32, natureza: "Adamant", habilidade: "Sturdy", item: "Eviolite (Breeder do Pokémon Center de Blizzard City)", golpes: ["Rock Blast", "Smack Down", "Stealth Rock", "Iron Defense"] } },
       { key: "GARDEVOIR", onde: "Ralts na Route 4; Kirlia evolui no nível 30", porque: "Psíquico é a melhor resposta ao Crobat mesmo com Strong Winds, e Fada resiste ao Jump Kick do Dodrio.",
         set: { nivel: 32, natureza: "Modest", habilidade: "Trace", item: "Wise Glasses (Icicle Cave)", golpes: ["Psybeam", "Dazzling Gleam", "Draining Kiss", "Wish"] } },
-      { key: "PIGNITE", onde: "Tepig, inicial de Unova na casa da Route 5", porque: "Fogo é super efetivo no Skarmory e no Mega Pinsir em qualquer dificuldade. Flame Charge sobe a Velocidade.",
+      { key: "PIGNITE", inicial: "Tepig", alternativa: "LITLEO", onde: "Inicial de Unova na casa da Route 5",
+        porque: "Fogo é super efetivo no Skarmory e no Mega Pinsir em qualquer dificuldade. Flame Charge sobe a Velocidade.",
         set: { nivel: 32, natureza: "Adamant", habilidade: "Blaze", item: "Charcoal (casa da Route 5, para quem escolheu Tepig)", golpes: ["Flame Charge", "Heat Crash", "Arm Thrust", "Take Down"] } },
     ],
     golpes: [
@@ -162,6 +189,7 @@ window.BORRIUS_COUNTERS = {
   "Successor Maxima (Fairy)": {
     resumo: "Luta obrigatória na Tarmigan Mansion antes de Dehara. Time misto puxado para Fada: Aço e Venenoso são as respostas principais, com Elétrico para o Empoleon e Fogo para o Serperior.",
     limite: "Nível máximo: 40",
+    alternativas: [cameruptAlternative(40, "Lava Plume pressiona Ninetales de Alola. Earth Power dá cobertura contra Empoleon.")],
     dicas: [
       "Você ainda não tem Mega Evolução: o Mega Keystone é o prêmio desta luta.",
       "Serperior (Insane) tem Contrary: Leaf Storm aumenta o Ataque Especial dele. Não use golpes que reduzem atributos nele.",
@@ -179,7 +207,8 @@ window.BORRIUS_COUNTERS = {
         set: { nivel: 40, natureza: "Jolly", habilidade: "Inner Focus", item: "Sharp Beak (Blizzard City)", golpes: ["Cross Poison", "Wing Attack", "Bite", "Supersonic"] } },
       { key: "LUCARIO", onde: "Riolu na Route 2; evolui com amizade alta de dia", porque: "Aço contra as fadas, Lutador no Empoleon e Bone Rush (Terra, vários acertos) quebra o Focus Sash.",
         set: { nivel: 40, natureza: "Adamant", habilidade: "Inner Focus", item: "Black Belt (Frost Mountain 1F, escondido)", golpes: ["Power-Up Punch", "Bone Rush", "Metal Claw", "Swords Dance"] } },
-      { key: "EMBOAR", onde: "Tepig, inicial de Unova na Route 5; evolui no nível 36", porque: "Fogo derrete o Serperior e Lutador acerta o Empoleon.",
+      { key: "EMBOAR", inicial: "Tepig", alternativa: "CAMERUPT", onde: "Inicial de Unova na Route 5; Tepig chega a Emboar no nível 36",
+        porque: "Fogo derrete o Serperior e Lutador acerta o Empoleon.",
         set: { nivel: 40, natureza: "Adamant", habilidade: "Blaze", item: "Charcoal (casa da Route 5)", golpes: ["Heat Crash", "Low Sweep", "Flame Charge", "Assurance"] } },
       { key: "AMPHAROS", onde: "Mareep na Route 7 ou Flaaffy na Route 8; evolui no nível 30", porque: "Elétrico para o Empoleon e Power Gem (Pedra) contra Ninetales e Victini.",
         set: { nivel: 40, natureza: "Modest", habilidade: "Static", item: "Aguav Berry (Frozen Forest)", golpes: ["Thunder Punch", "Charge Beam", "Power Gem", "Thunder Wave"] } },
@@ -200,7 +229,28 @@ window.BORRIUS_COUNTERS = {
   },
   "5. Galavan (Electric)": {
     resumo: "Batalha dupla. Pokémon Elétricos e de Aço em campo flutuam (Magnet Rise permanente), então golpes de Terra não os acertam. No Insane também há Electric Terrain. Use Fogo, Lutador e Água.",
+    resumoComum: "Batalha dupla com Magnet Rise: Pokémon Elétricos e de Aço ficam imunes a golpes de Terra.",
     limite: "Nível máximo: 45",
+    alternativas: [
+      { key: "PYROAR", onde: "Litleo é prêmio do Challenge Road na Route 2 e evolui no nível 35",
+        porque: "Flamethrower pressiona Pokémon de Aço, e Crunch dá cobertura contra Psíquico.",
+        set: { nivel: 45, natureza: "Modest", habilidade: "Unnerve", item: "Wise Glasses (Icicle Cave)",
+          golpes: ["Flamethrower", "Crunch", "Echoed Voice", "Work Up"] } },
+      { key: "LUCARIO", onde: "Riolu na Route 2; evolui com amizade alta de dia",
+        porque: "O tipo Aço se beneficia de Magnet Rise. Low Sweep dá cobertura de Lutador.",
+        set: { nivel: 45, natureza: "Adamant", habilidade: "Inner Focus", item: "Black Belt (Frost Mountain 1F)",
+          golpes: ["Low Sweep", "Metal Claw", "Quick Guard", "Swords Dance"] } },
+    ],
+    dicasPorDificuldade: {
+      Expert: [
+        "Fake Out no Bronzong pode atrasar o Trick Room. Se ele montar a sala, seus Pokémon mais lentos agem antes.",
+        "Golpes de Fogo são 4× no Escavalier. Golpes de Planta são 2× no Lanturn, que absorve Água.",
+      ],
+      Difficult: [
+        "Fogo ou Lutador é 2× no Magneton. Wide Guard segura Discharge, que acerta vários Pokémon na dupla.",
+        "Levitate protege Eelektross de Terra. Volt Absorb protege Lanturn de Elétrico; use Planta contra ele.",
+      ],
+    },
     dicas: [
       "Quase todo o time é Elétrico ou Aço e flutua: Earthquake e companhia não servem para atacar. Pokémon de Terra ainda ajudam na defesa, porque são imunes a Elétrico.",
       "No Insane, Ampharos, Manectric e Heatran têm Hidden Power Grass, e o Raichu tem Grass Knot: Pokémon de Terra e de Água sofrem. Filter (Camerupt) ajuda.",
@@ -210,17 +260,21 @@ window.BORRIUS_COUNTERS = {
       "Wide Guard bloqueia Heat Wave e outros golpes que acertam os dois lados; Fake Out ganha um turno livre.",
     ],
     pokemon: [
-      { key: "EMBOAR", onde: "Tepig, inicial de Unova na Route 5", porque: "Fogo no Klinklang e no Metagross, Lutador no Klinklang e no Heatran. Resiste a Grass Knot e Hidden Power Grass.",
+      { key: "EMBOAR", inicial: "Tepig", alternativa: "PYROAR", onde: "Inicial de Unova na Route 5",
+        porque: "Fogo no Klinklang e no Metagross, Lutador no Klinklang e no Heatran. Resiste a Grass Knot e Hidden Power Grass.",
         set: { nivel: 45, natureza: "Adamant", habilidade: "Blaze", item: "Charcoal (casa da Route 5)", golpes: ["Heat Crash", "Low Sweep", "Assurance", "Flame Charge"] } },
       { key: "HARIYAMA", onde: "Makuhita na Icicle Cave; evolui no nível 24", porque: "Fake Out e Wide Guard controlam a dupla. Thick Fat corta pela metade o Fogo do Heatran e do Manectric.",
+        porqueComum: "Fake Out controla a abertura da dupla. Wide Guard protege o time de ataques em área.",
         set: { nivel: 45, natureza: "Adamant", habilidade: "Thick Fat", item: "Black Belt (Frost Mountain 1F)", golpes: ["Fake Out", "Wide Guard", "Brick Break", "Knock Off"] } },
-      { key: "METAGROSS_MEGA", onde: "Só para quem escolheu Beldum: Metang evolui no nível 45; Metagrossite no depósito da Shadow Base", porque: "Resiste a Psíquico, Aço e Dragão, e também flutua por ser Aço. Hammer Arm acerta Klinklang e Heatran.",
+      { key: "METAGROSS_MEGA", inicial: "Beldum", alternativa: "LUCARIO",
+        onde: "Metang evolui no nível 45; Metagrossite no depósito da Shadow Base", porque: "Resiste a Psíquico, Aço e Dragão, e também flutua por ser Aço. Hammer Arm acerta Klinklang e Heatran.",
         set: { nivel: 45, natureza: "Adamant", habilidade: "Tough Claws", item: "Metagrossite", golpes: ["Iron Head", "Hammer Arm", "Bullet Punch", "Pursuit"] } },
       { key: "LANTURN", onde: "Chinchou na Thundercap Mt. (Good Rod); evolui no nível 27", porque: "Volt Absorb anula os golpes Elétricos e Água acerta o Heatran.",
         set: { nivel: 45, natureza: "Modest", habilidade: "Volt Absorb", item: "Aguav Berry (Frozen Forest)", golpes: ["Surf", "Signal Beam", "Thunder Wave", "Confuse Ray"] } },
       { key: "LUDICOLO", onde: "Lombre na Route 10; evolui com Water Stone (Poké Mart de Tehl Town)", porque: "Água/Planta resiste a Elétrico e Água. Aprenda Giga Drain (nv. 36 como Lombre) antes de evoluir.",
         set: { nivel: 45, natureza: "Modest", habilidade: "Swift Swim", item: "Rose Incense (Route 2)", golpes: ["Giga Drain", "Surf", "Rain Dance", "Nature Power"] } },
       { key: "CAMERUPT", onde: "Numel na Route 4 ou Cinder Volcano; evolui no nível 33", porque: "Imune a Elétrico e Lava Plume acerta os dois oponentes. Cuidado com Hidden Power Grass no Insane (4×).",
+        porqueComum: "O tipo Terra dá imunidade a Elétrico. Lava Plume atinge os dois adversários e também o seu parceiro.",
         set: { nivel: 45, natureza: "Modest", habilidade: "Filter", item: "Focus Band (Valley Cave)", golpes: ["Lava Plume", "Rock Slide", "Amnesia", "Yawn"] } },
     ],
     golpes: [
@@ -239,7 +293,34 @@ window.BORRIUS_COUNTERS = {
   },
   "6. Big Mo (Fighting)": {
     resumo: "Ordem por peso: o Pokémon mais pesado age primeiro, não o mais rápido. O time do Big Mo é enorme (Celesteela, Mudsdale, Guzzlord, Wailord), então quase sempre ele ataca antes. No Insane, golpes de Fada são proibidos.",
+    resumoComum: "A ordem de ação depende do peso: entre golpes de mesma prioridade, o Pokémon mais pesado age primeiro.",
     limite: "Nível máximo: 52",
+    alternativas: [
+      cameruptAlternative(52, "Lava Plume e Earth Power dão cobertura de Fogo e Terra."),
+      { key: "CROBAT", onde: "Zubat na Icicle Cave; evolui para Golbat no nível 22 e depois com amizade alta",
+        porque: "Air Slash é superefetivo contra vários Lutadores. O tipo Voador dá imunidade a Terra.",
+        set: { nivel: 52, natureza: "Timid", habilidade: "Inner Focus", item: "Sharp Beak (Blizzard City)",
+          golpes: ["Air Slash", "Poison Fang", "Confuse Ray", "Bite"] } },
+      { key: "LUCARIO", onde: "Riolu na Route 2; evolui com amizade alta de dia",
+        porque: "Low Sweep é superefetivo em Pangoro e Snorlax.",
+        set: { nivel: 52, natureza: "Adamant", habilidade: "Inner Focus", item: "Black Belt (Frost Mountain 1F)",
+          golpes: ["Low Sweep", "Metal Claw", "Bone Rush", "Swords Dance"] } },
+    ],
+    dicasPorDificuldade: {
+      Expert: [
+        "Use Água ou Planta especial no Mudsdale para contornar a Defesa física que Stamina aumenta.",
+        "Use Lutador no Snorlax e Fada no Pangoro. Acerte o Wailord cedo: Water Spout fica mais fraco à medida que ele perde HP.",
+      ],
+      Difficult: [
+        "Use Fada no Pangoro e Voador ou Psíquico em Conkeldurr, Mienshao e Hariyama.",
+        "Psíquico causa dano neutro no Mega Lucario. Use Fogo ou Terra e tome cuidado com o Blaze Kick dele.",
+      ],
+    },
+    candidatos: [
+      { key: "GARDEVOIR", onde: "Ralts na Route 4; evolui para Kirlia no nível 20 e Gardevoir no 30",
+        porqueComum: "Dazzling Gleam explora a fraqueza 4× do Pangoro. Psychic pressiona os Lutadores.",
+        set: { nivel: 52, natureza: "Modest", habilidade: "Trace", item: "Wise Glasses (Icicle Cave)", golpes: ["Dazzling Gleam", "Psychic", "Magical Leaf", "Calm Mind"] } },
+    ],
     dicas: [
       "Pesos do time Insane: Celesteela 999,9 kg, Mudsdale 920 kg, Guzzlord 888 kg, Wailord 398 kg, Buzzwole 333,6 kg e Terrakion 260 kg. O Mega Metagross (942,9 kg) só perde para a Celesteela.",
       "Como você vai apanhar primeiro, Revenge (Hariyama) e Avalanche dobram de força. Trick Room inverte a ordem, se você tiver quem use.",
@@ -249,11 +330,13 @@ window.BORRIUS_COUNTERS = {
       "Buzzwole leva 4× de Voador. Wailord perde força no Water Spout quando está com pouca vida, então bata nele cedo. Terrakion tem Justified: não use golpes Sombrios nele.",
     ],
     pokemon: [
-      { key: "METAGROSS_MEGA", onde: "Metang (inicial Beldum) no nível 45 + Metagrossite (Shadow Base)", porque: "Com 942,9 kg age antes de quase todo o time. Psychic acerta Buzzwole e Terrakion.",
+      { key: "METAGROSS_MEGA", inicial: "Beldum", alternativa: "CROBAT",
+        onde: "Metang no nível 45 + Metagrossite (Shadow Base)", porque: "Com 942,9 kg age antes de quase todo o time. Psychic acerta Buzzwole e Terrakion.",
         set: { nivel: 52, natureza: "Adamant", habilidade: "Tough Claws", item: "Metagrossite", golpes: ["Iron Head", "Psychic", "Hammer Arm", "Bullet Punch"] } },
       { key: "LUDICOLO", onde: "Lombre na Route 10 + Water Stone (Tehl Town)", porque: "Água e Planta especiais contra Mudsdale, Terrakion e Wailord, sem ativar o Stamina com golpes de contato.",
         set: { nivel: 52, natureza: "Modest", habilidade: "Swift Swim", item: "Rose Incense (Route 2)", golpes: ["Giga Drain", "Surf", "Ice Beam", "Rain Dance"] } },
-      { key: "EMBOAR", onde: "Tepig, inicial de Unova na Route 5", porque: "Fogo na Celesteela e no Buzzwole, Lutador no Guzzlord e no Terrakion.",
+      { key: "EMBOAR", inicial: "Tepig", alternativa: { padrao: "CAMERUPT", Expert: "LUCARIO" }, onde: "Inicial de Unova na Route 5",
+        porque: "Fogo na Celesteela e no Buzzwole, Lutador no Guzzlord e no Terrakion.",
         set: { nivel: 52, natureza: "Naive", habilidade: "Blaze", item: "Charcoal (casa da Route 5)", golpes: ["Flamethrower", "Brick Break", "Head Smash", "Flame Charge"] } },
       { key: "STARAPTOR", onde: "Starly na Route 4; evolui no nível 14 e no 34", porque: "Brave Bird é 4× no Buzzwole e Intimidate enfraquece Mudsdale, Buzzwole e Terrakion.",
         set: { nivel: 52, natureza: "Jolly", habilidade: "Intimidate", item: "Sharp Beak (Blizzard City)", golpes: ["Brave Bird", "Close Combat", "Dual Wingbeat", "Quick Attack"] } },
@@ -278,7 +361,25 @@ window.BORRIUS_COUNTERS = {
   },
   "7. Tessy (Water)": {
     resumo: "Camomons com chuva: o tipo de cada Pokémon (os seus também) vira o tipo dos dois primeiros golpes da lista. No Insane e no Expert a chuva é Heavy Rain, que anula golpes de Fogo.",
+    resumoComum: "Camomons usa os tipos dos dois primeiros golpes de cada Pokémon. Mantenha essa ordem no set para obter a tipagem sugerida.",
     limite: "Nível máximo: 57",
+    dicasPorDificuldade: {
+      Expert: [
+        "Toxapex vira Venenoso/Sombrio e é fraco a Terra. Use Earth Power de Gastrodon para pressioná-lo mesmo com Recover.",
+        "Freeze-Dry é 4× contra Kingdra, Seismitoad e Mega Gyarados. Planta também é 4× contra Seismitoad.",
+        "A chuva forte anula golpes de Fogo e faz Thunder acertar sempre. Elétrico é 2× no Armaldo e no Seaking.",
+      ],
+      Difficult: [
+        "Toxapex vira Venenoso/Sombrio. Use Terra e tome cuidado com Toxic Spikes na entrada.",
+        "Use Freeze-Dry em Kingdra, Seismitoad e Mega Gyarados. Fada também é 2× em Kingdra e Mega Gyarados, que ficam Água/Dragão.",
+        "A chuva enfraquece golpes de Fogo, fortalece Água e faz Thunder acertar sempre.",
+      ],
+    },
+    candidatos: [
+      { key: "GASTRODON", onde: "Shellos na Route 3; evolui no nível 30",
+        porqueComum: "Earth Power e Muddy Water dão os tipos Terra/Água. Storm Drain absorve golpes de Água.",
+        set: { nivel: 57, natureza: "Modest", habilidade: "Storm Drain", item: "Sitrus Berry", golpes: ["Earth Power", "Muddy Water", "Recover", "Ancient Power"] } },
+    ],
     dicas: [
       "Ordene os dois primeiros golpes de cada Pokémon para escolher o tipo que ele terá na luta. Planta e Elétrico são os melhores tipos defensivos aqui.",
       "Tipos do time Insane na luta: Masquerain Água/Planta, Hydreigon Sombrio/Aço, Zeraora Elétrico/Voador, Tornadus Voador/Sombrio, Mega Latias Água/Elétrico e Seaking Água/Aço.",
@@ -291,8 +392,10 @@ window.BORRIUS_COUNTERS = {
       { key: "LANTURN", onde: "Chinchou na Thundercap Mt.; evolui no nível 27", porque: "Com Thunder e Surf na frente fica Elétrico/Água, e Volt Absorb anula os golpes Elétricos do Zeraora e da Latias.",
         set: { nivel: 57, natureza: "Modest", habilidade: "Volt Absorb", item: "Aguav Berry (Frozen Forest)", golpes: ["Thunder", "Surf", "Ice Beam", "Thunder Wave"] } },
       { key: "LUDICOLO", onde: "Lombre na Route 10 + Water Stone", porque: "Com Energy Ball e Giga Drain na frente vira Planta pura: resiste a Água e Elétrico. Swift Swim dobra a Velocidade na chuva.",
+        porqueComum: "Energy Ball e Giga Drain dão o tipo Planta. Swift Swim dobra a Velocidade na chuva.",
         set: { nivel: 57, natureza: "Modest", habilidade: "Swift Swim", item: "Rose Incense (Route 2)", golpes: ["Energy Ball", "Giga Drain", "Ice Beam", "Rain Dance"] } },
       { key: "GLALIE_MEGA", onde: "Snorunt (Route 1 ou 8) + Glalitite (Mega Trainer da Icicle Cave, com Rock Climb)", porque: "Freeze-Dry é 4× no Masquerain e 2× na Latias. Gelo também acerta Zeraora e Tornadus.",
+        porqueComum: "Freeze-Dry e Icicle Crash dão o tipo Gelo. Freeze-Dry explora a fraqueza dos tipos Água.",
         set: { nivel: 57, natureza: "Naive", habilidade: "Refrigerate", item: "Glalitite", golpes: ["Freeze-Dry", "Icicle Crash", "Return", "Ice Shard"] } },
       { key: "HARIYAMA", onde: "Makuhita na Icicle Cave", porque: "Com dois golpes de Lutador na frente fica Lutador puro. Close Combat é 4× no Hydreigon e 2× no Seaking.",
         set: { nivel: 57, natureza: "Adamant", habilidade: "Thick Fat", item: "Black Belt (Frost Mountain 1F)", golpes: ["Close Combat", "Revenge", "Knock Off", "Fake Out"] } },
@@ -318,6 +421,7 @@ window.BORRIUS_COUNTERS = {
   "8. Benjamin (Bug)": {
     resumo: "Regra do Butterfree do Benjamin: quando um Pokémon perde todo o HP, ele volta à forma anterior em vez de desmaiar. Só desmaia quando já está no primeiro estágio. Cada Pokémon precisa ser derrubado várias vezes.",
     limite: "Nível máximo: 61",
+    alternativas: [cameruptAlternative(61, "Lava Plume acerta Scizor com força, e Rock Slide dá cobertura de Pedra.")],
     dicas: [
       "Conte as vidas: Magnezone, Rhyperior e Flygon têm três estágios; Araquanid, Volcarona e Scizor têm dois. Leve golpes fortes com bastante PP.",
       "A forma anterior não pode usar golpes que só aprende evoluída. Mega Evolução não conta como estágio extra.",
@@ -331,7 +435,8 @@ window.BORRIUS_COUNTERS = {
         set: { nivel: 61, natureza: "Jolly", habilidade: "Mold Breaker", item: "Gyaradosite", golpes: ["Waterfall", "Earthquake", "Ice Fang", "Dragon Dance"] } },
       { key: "GLALIE", onde: "Snorunt na Route 1 ou 8", porque: "Gelo é 4× no Flygon e Earthquake é 4× no Magnezone.",
         set: { nivel: 61, natureza: "Adamant", habilidade: "Inner Focus", item: "Never-Melt Ice (Icicle Cave 3F)", golpes: ["Icicle Crash", "Earthquake", "Ice Shard", "Freeze-Dry"] } },
-      { key: "EMBOAR", onde: "Tepig, inicial de Unova na Route 5", porque: "Fogo é 4× no Mega Scizor, Head Smash é 4× na Volcarona e Earthquake é 4× no Magnezone.",
+      { key: "EMBOAR", inicial: "Tepig", alternativa: "CAMERUPT", onde: "Inicial de Unova na Route 5",
+        porque: "Fogo é 4× no Mega Scizor, Head Smash é 4× na Volcarona e Earthquake é 4× no Magnezone.",
         set: { nivel: 61, natureza: "Naive", habilidade: "Blaze", item: "Charcoal (casa da Route 5)", golpes: ["Flamethrower", "Head Smash", "Earthquake", "Brick Break"] } },
       { key: "STARAPTOR", onde: "Starly na Route 4", porque: "Brave Bird acerta Araquanid e Volcarona, Close Combat acerta Magnezone e Rhyperior. Intimidate segura o Scizor.",
         set: { nivel: 61, natureza: "Jolly", habilidade: "Intimidate", item: "Sharp Beak (Blizzard City)", golpes: ["Brave Bird", "Close Combat", "Dual Wingbeat", "Quick Attack"] } },
@@ -356,6 +461,8 @@ window.BORRIUS_COUNTERS = {
   },
   "Rival @ Frozen Heights": {
     resumo: "Primeira luta contra o Rival, logo depois de escolher o inicial. Só existe o seu inicial nesse momento, então a luta é decidida pela escolha: o Rival sempre pega o inicial que tem vantagem contra o seu.",
+    resumoComum: "Na primeira luta em Frozen Heights, você só tem o inicial que escolheu.",
+    apenasInicial: true,
     limite: "Só o inicial (nv. 10)",
     dicas: [
       "Você não tem como capturar nada antes desta luta: o time é só o inicial.",
@@ -463,6 +570,7 @@ window.BORRIUS_COUNTERS = {
   "Rival @ Route 12": {
     resumo: "Quarta luta, na Route 12 depois da Maxima (é aqui que você ganha o Surf). Cinco Pokémon: Mamoswine com Focus Sash, Toucannon, Vaporeon defensivo, Fraxure ou Aggron e o inicial. Se você escolheu Larvitar, o Rival já usa Mega Metagross.",
     limite: "Nível máximo: 45",
+    alternativas: [cameruptAlternative(45, "Lava Plume e Earth Power dão cobertura contra Aço.")],
     dicas: [
       "Você já tem o Key Stone da Maxima: o Altarianite (prêmio dela) e o Ampharosite (Mega Trainer da Thundercap) já servem aqui.",
       "Mamoswine abre com Stealth Rock e segura Focus Sash: golpe de vários acertos ou prioridade depois do primeiro acerto.",
@@ -480,7 +588,8 @@ window.BORRIUS_COUNTERS = {
         set: { nivel: 45, natureza: "Modest", habilidade: "Water Absorb", item: "Mystic Water", golpes: ["Discharge", "Water Pulse", "Ice Beam", "Thunder Wave"] } },
       { key: "LUCARIO", onde: "Riolu na Route 2; evolui com amizade alta de dia", porque: "Lutador no Mamoswine e 4× no Aggron; Bone Rush fura o Focus Sash e o Sturdy.",
         set: { nivel: 45, natureza: "Adamant", habilidade: "Inner Focus", item: "Black Belt", golpes: ["Power-Up Punch", "Bone Rush", "Metal Claw", "Swords Dance"] } },
-      { key: "EMBOAR", onde: "Tepig, inicial de Unova na Route 5", porque: "Fogo e Lutador no Mamoswine, no Aggron e no Mega Metagross.",
+      { key: "EMBOAR", inicial: "Tepig", alternativa: "CAMERUPT", onde: "Inicial de Unova na Route 5",
+        porque: "Fogo e Lutador no Mamoswine, no Aggron e no Mega Metagross.",
         set: { nivel: 45, natureza: "Adamant", habilidade: "Blaze", item: "Charcoal", golpes: ["Heat Crash", "Low Sweep", "Flame Charge", "Assurance"] } },
       { key: "LUDICOLO", onde: "Lombre na Route 10 + Water Stone (Tehl Town)", porque: "Giga Drain no Vaporeon e 4× no Pupitar; Água no Mamoswine e no Aggron.",
         set: { nivel: 45, natureza: "Modest", habilidade: "Swift Swim", item: "Miracle Seed", golpes: ["Giga Drain", "Bubble Beam", "Ice Beam", "Fake Out"] } },
@@ -619,6 +728,7 @@ window.BORRIUS_COUNTERS = {
   "Elite Four Arabella": {
     resumo: "Batalha individual de Fada com Misty Terrain permanente: ninguém no chão sofre status e golpes de Dragão causam metade. Cada Fada que entra ganha +1 na defesa mais baixa. Aço, Venenoso e Fogo resolvem.",
     limite: "Nível máximo: 75",
+    alternativas: [cameruptAlternative(75, "Lava Plume e Earth Power cobrem Pokémon de Aço, como Mega Mawile.")],
     dicas: [
       "Misty Terrain fica a luta toda: sem sono, paralisia ou veneno em quem está no chão, e Dragão faz metade do dano.",
       "Cada Fada dela ganha +1 de Defesa ou Defesa Especial (a mais baixa) quando entra. Golpes super efetivos compensam.",
@@ -634,7 +744,8 @@ window.BORRIUS_COUNTERS = {
         set: { nivel: 75, natureza: "Adamant", habilidade: "Technician", item: "Scizorite", golpes: ["Bullet Punch", "Iron Head", "Swords Dance", "Roost"] } },
       { key: "MAGNEZONE", onde: "Magnemite na Thundercap Mt.; Magneton evolui subindo de nível lá", porque: "Flash Cannon nas fadas e Elétrico no Azumarill e no Togekiss.",
         set: { nivel: 75, natureza: "Modest", habilidade: "Analytic", item: "Choice Specs", golpes: ["Flash Cannon", "Thunderbolt", "Volt Switch", "Hidden Power"] } },
-      { key: "EMBOAR", onde: "Tepig, inicial de Unova na Route 5", porque: "Fogo na Magearna e na Mega Mawile.",
+      { key: "EMBOAR", inicial: "Tepig", alternativa: "CAMERUPT", onde: "Inicial de Unova na Route 5",
+        porque: "Fogo na Magearna e na Mega Mawile.",
         set: { nivel: 75, natureza: "Adamant", habilidade: "Reckless", item: "Choice Band", golpes: ["Flare Blitz", "Head Smash", "Heat Crash", "Earthquake"] } },
       { key: "CROBAT", onde: "Golbat nas cavernas; evolui com amizade alta", porque: "Muito rápido: Cross Poison em Clefable, Togekiss, Azumarill e Xerneas.",
         set: { nivel: 75, natureza: "Jolly", habilidade: "Infiltrator", item: "Poison Barb", golpes: ["Cross Poison", "Poison Fang", "Air Slash", "U-turn"] } },
@@ -696,6 +807,7 @@ window.BORRIUS_COUNTERS = {
   "Pokemon Trainer Jax @ Liga Pokémon": {
     resumo: "Luta final contra o Jax, em dupla. No Insane ele abre com Mega Rayquaza e Suicune e tem um time sem fraqueza comum. Fada e Gelo cuidam dos dragões; Fogo e Terra do Magnezone e da Kartana.",
     limite: "Nível máximo: 75",
+    alternativas: [cameruptAlternative(75, "Fogo e Terra dão cobertura complementar. Lava Plume também atinge o parceiro na dupla.")],
     dicas: [
       "Mega Rayquaza traz Delta Stream: as fraquezas do tipo Voador somem enquanto ela estiver em campo. Gelo continua 2× por causa do Dragão.",
       "Magnezone segura Air Balloon: o primeiro golpe que acertar estoura o balão, e só depois Terra funciona.",
@@ -708,7 +820,8 @@ window.BORRIUS_COUNTERS = {
         set: { nivel: 75, natureza: "Jolly", habilidade: "Refrigerate", item: "Glalitite", golpes: ["Return", "Freeze-Dry", "Ice Shard", "Protect"] } },
       { key: "AZUMARILL", onde: "Marill na Route 9 ou Route 10", porque: "Play Rough na Rayquaza e no Zygarde; Waterfall no Arcanine; Thick Fat aguenta Fogo e Gelo.",
         set: { nivel: 75, natureza: "Adamant", habilidade: "Huge Power", item: "Sitrus Berry", golpes: ["Play Rough", "Waterfall", "Superpower", "Protect"] } },
-      { key: "EMBOAR", onde: "Tepig, inicial de Unova na Route 5", porque: "Fogo 4× na Kartana e 2× no Magnezone; Lutador no Magnezone também.",
+      { key: "EMBOAR", inicial: "Tepig", alternativa: "CAMERUPT", onde: "Inicial de Unova na Route 5",
+        porque: "Fogo 4× na Kartana e 2× no Magnezone; Lutador no Magnezone também.",
         set: { nivel: 75, natureza: "Adamant", habilidade: "Reckless", item: "Life Orb", golpes: ["Flare Blitz", "Low Sweep", "Earthquake", "Protect"] } },
       { key: "EXCADRILL", onde: "Drilbur na Icicle Cave", porque: "Earthquake no Magnezone (depois do balão) e no Arcanine.",
         set: { nivel: 75, natureza: "Adamant", habilidade: "Mold Breaker", item: "Focus Sash", golpes: ["Earthquake", "Iron Head (tutor)", "Rock Slide", "Protect"] } },

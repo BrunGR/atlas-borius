@@ -113,10 +113,10 @@ select { appearance: none; min-width: 10.4rem; max-width: 100%; padding: .54rem 
 .results-head select { min-width: 0; margin-left: .35rem; padding-block: .26rem; font-size: .82rem; }
 .record { --record-visual-width: 48px; border-top: 1px solid var(--line); }
 .record:has(.record-icon-wide) { --record-visual-width: 72px; }
-.record summary { min-height: 64px; display: grid; grid-template-columns: minmax(200px, 1.38fr) minmax(125px, .9fr) minmax(150px, 1fr) auto; align-items: center; column-gap: .8rem; padding: .6rem .95rem; list-style: none; cursor: pointer; }
-.record summary::-webkit-details-marker { display: none; }
-.record summary:hover, .record[open] summary { background: var(--raise); }
-.record summary:focus-visible { outline-offset: -4px; }
+.record > summary { min-height: 64px; display: grid; grid-template-columns: minmax(200px, 1.38fr) minmax(125px, .9fr) minmax(150px, 1fr) auto; align-items: center; column-gap: .8rem; padding: .6rem .95rem; list-style: none; cursor: pointer; }
+.record > summary::-webkit-details-marker { display: none; }
+.record > summary:hover, .record[open] > summary { background: var(--raise); }
+.record > summary:focus-visible { outline-offset: -4px; }
 .dex-entry { display: grid; grid-template-columns: 4.3rem minmax(140px, 1.4fr) minmax(120px, 1fr) minmax(4.4rem, auto); align-items: center; gap: .85rem; min-height: 64px; padding: .55rem .95rem; color: var(--ink); }
 .dex-entry:hover { background: var(--raise); }
 .dex-entry:focus-visible { outline-offset: -4px; }
@@ -305,7 +305,7 @@ select { appearance: none; min-width: 10.4rem; max-width: 100%; padding: .54rem 
   .filter-bar { gap: .6rem; }
   .filter-bar label { min-width: 0; flex: 1 1 43%; }
   .filter-bar select { min-width: 0; width: 100%; font-size: .84rem; }
-  .record summary { grid-template-columns: minmax(0, 1fr) auto; column-gap: .4rem; row-gap: .25rem; padding: .6rem .72rem; }
+  .record > summary { grid-template-columns: minmax(0, 1fr) auto; column-gap: .4rem; row-gap: .25rem; padding: .6rem .72rem; }
   .row-name { grid-column: 1; grid-row: 1; }
   .record { --record-visual-width: 37px; }
   .record:has(.record-icon-wide) { --record-visual-width: 56px; }
@@ -389,7 +389,7 @@ h1 { letter-spacing: 0; font-weight: 700; font-size: clamp(2.6rem, 5vw, 4.4rem);
 .results-head select { background-color: var(--surface); }
 .record { border-top: 2px dashed var(--line); }
 .record:first-child, .results-head + div > :first-child { border-top: 0; }
-.record summary:hover, .record[open] summary, .dex-entry:hover { background: var(--raise); box-shadow: inset 4px 0 var(--sun); }
+.record > summary:hover, .record[open] > summary, .dex-entry:hover { background: var(--raise); box-shadow: inset 4px 0 var(--sun); }
 .dex-entry { border-top: 2px dashed var(--line); }
 .record-icon { border: 2px solid var(--line); }
 .record-id { color: var(--muted); }
@@ -467,8 +467,14 @@ h1 { letter-spacing: 0; font-weight: 700; font-size: clamp(2.6rem, 5vw, 4.4rem);
 .counter-pick { min-width: 0; padding: .65rem; background: var(--well); border: 2px solid var(--line); display: grid; gap: .3rem; align-content: start; font-size: .88rem; }
 .counter-pick .dex-list-types { display: flex; gap: .3rem; }
 .counter-where { color: var(--sun); font-size: .8rem; font-weight: 600; }
+.counter-starter { color: var(--ink); font-weight: 700; }
+.counter-alternative { margin-top: .3rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+.counter-alternative > summary { color: var(--sun); cursor: pointer; font-weight: 700; }
+.counter-alternative > .counter-pick { margin-top: .4rem; background: var(--paper); }
 .record-content .counter-moves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: .45rem; font-size: .88rem; }
 .counter-moves li { display: grid; gap: .15rem; padding: .5rem .6rem; background: var(--well); border: 2px solid var(--line); }
+.record-content .counter-coverage { grid-template-columns: 1fr; }
+.counter-coverage li { padding: .3rem .4rem; }
 .counter-move-head { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
 .counter-pick h5 { margin: .35rem 0 0; color: var(--muted); font-family: var(--pixel); font-size: .8rem; font-weight: 500; }
 .record-content .counter-pick .trainer-fields { display: grid; grid-template-columns: 1fr; gap: .1rem; margin: 0; font-size: .82rem; }
